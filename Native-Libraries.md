@@ -81,6 +81,23 @@ Here is an example of the `Info.plist` manifest for the foo library for Android 
 </plist>
 ```
 
+The corresponding filesystem layout for this XCFramework should be the fillowing
+
+```
+foo.xcframework
+ ├ Info.plist
+ ├ android-arm64-v8a
+ │  ├ Headers
+ │  │  ├ module.modulemap
+ │  │  └ foo.h
+ │  └ libfoo.so
+ ├ android-x86_64
+ │  ├ Headers
+ │  │  ├ module.modulemap
+ │  │  └ foo.h
+ │  └ libfoo.so
+```
+
 ### Adding XCFramework in SPM project
 
 
