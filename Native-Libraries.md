@@ -81,7 +81,7 @@ Here is an example of the `Info.plist` manifest for the foo library for Android 
 </plist>
 ```
 
-The corresponding filesystem layout for this XCFramework should be the fillowing:
+The corresponding filesystem layout for this XCFramework should be the following:
 
 ```
 foo.xcframework
@@ -99,6 +99,14 @@ foo.xcframework
 ```
 
 ### Adding XCFramework in SPM project
+
+To use XCFramework in the `Package.swift` manifest, add the following in the list of targets:
+```swift
+        .binaryTarget(
+            name: "foo",
+            path: "relative/path/to/foo.xcframework"
+        )
+```
 
 
 ## System libraries
