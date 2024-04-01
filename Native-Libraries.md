@@ -102,11 +102,15 @@ foo.xcframework
 
 To use XCFramework in the `Package.swift` manifest, add the following in the list of targets:
 ```swift
-        .binaryTarget(
-            name: "foo",
-            path: "relative/path/to/foo.xcframework"
-        )
+    .binaryTarget(
+        name: "foo",
+        path: "relative/path/to/foo.xcframework"
+    )
 ```
 
+After that, you can use the `foo` target in the list of dependencies for any target in the SPM project.
+
+Read more about XCArchive support in SPM projects:
+https://github.com/apple/swift-evolution/blob/main/proposals/0272-swiftpm-binary-dependencies.md
 
 ## System libraries
