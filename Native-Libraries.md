@@ -128,4 +128,4 @@ module foo [extern_c] {
 }
 ```
 
-This modulemap file instructs SPM to include the `foo-shims.h` header when compiling Swift sources and to link the foo library in all dependent products. The `foo-shims.h` header should contain include directives for actual foo library headers (i. e. `#include <foo.h>`).
+This modulemap file instructs SPM to include the `foo-shims.h` header when compiling Swift sources and to link the foo library in all dependent products. The `foo-shims.h` header should be located within the source directory for the system library and should contain include directives for actual foo library headers (i.e., `#include <foo.h>`).
