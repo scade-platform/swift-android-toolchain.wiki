@@ -119,11 +119,13 @@ The system library method should be used when you already have an existing SPM p
 
 ### Adding system library into SPM project
 
-First you need to create a source directory for a system library inside the Sources subdirectory in an SPM project. This directory should contain a module.modulemap file for a library and an "umbrella" header file that includes all required library headers. Here is the example of modulemap file for a `foo` system library:
+First you need to create a source directory for a system library inside the Sources subdirectory in an SPM project. This directory should contain a module.modulemap file for a library and an "umbrella" header file that includes all required library headers. Here is the example of modulemap file for a `foo` system library that should be located in the `Sources/foo` subdirectory:
 ```
 module foo [extern_c] {
-    header "foo.h"
+    header "foo-shims.h"
     link "foo"
     export *
 }
 ```
+
+This modulemap file instructs SPM to include the `foo-shims.h` header when compiling Swift sources and to link the foo library in all dependent products. The `foo-shims.h` header should contain include directives for actual foo library headers (i. e. `#include <foo.h>`).
