@@ -6,8 +6,12 @@ There are two ways to define and use native libraries in SPM manifest:
 
 The scd build tool from the Swift toolchain for Android supports both methods and automatically embeds all required dynamic libraries into the resulting Android archive. However, using the .systemLibrary method requires passing additional include and library paths to the scd build tool.
 
-## Using .binaryTarget
+## Binary targets
 
-The .binaryTarget is the preferred method to use prebuilt libraries with the Swift toolchain for Android because it does not require to pass additional flags to the scd build tool. This method should be used when you develop a new SPM package which will be used on Android. The .binaryTarget directive 
+The binary target is the preferred method for using prebuilt libraries with the Swift toolchain for Android because it does not require passing additional flags to the scd build tool. This method should be used when developing a new SPM package intended for use on Android.
 
-## Using .systemLibrary
+The .binaryTarget method in the SPM manifest defines a new binary target, which references either a local XCFramework or a remote archive containing an XCFramework. The Swift toolchain for Android and the scd build tool both support Android platforms within XCFrameworks.
+
+
+
+## System libraries
