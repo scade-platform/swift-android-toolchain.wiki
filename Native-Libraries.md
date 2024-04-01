@@ -117,3 +117,13 @@ https://github.com/apple/swift-evolution/blob/main/proposals/0272-swiftpm-binary
 
 The system library method should be used when you already have an existing SPM package that relies on a system library. In such cases, you can use the Swift toolchain for Android to build the package, providing a prebuilt native library as a replacement for the system library.
 
+### Adding system library into SPM project
+
+First you need to create a source directory for a system library inside the Sources subdirectory in an SPM project. This directory should contain a module.modulemap file for a library and an "umbrella" header file that includes all required library headers. Here is the example of modulemap file for a `foo` system library:
+```
+module foo [extern_c] {
+    header "foo.h"
+    link "foo"
+    export *
+}
+```
