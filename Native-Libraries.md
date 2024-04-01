@@ -81,7 +81,7 @@ Here is an example of the `Info.plist` manifest for the foo library for Android 
 </plist>
 ```
 
-The corresponding filesystem layout for this XCFramework should be the fillowing
+The corresponding filesystem layout for this XCFramework should be the fillowing:
 
 ```
 foo.xcframework
