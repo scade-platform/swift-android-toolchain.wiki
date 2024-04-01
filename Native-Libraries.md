@@ -110,7 +110,10 @@ To use XCFramework in the `Package.swift` manifest, add the following in the lis
 
 After that, you can use the `foo` target in the list of dependencies for any target in the SPM project.
 
-Read more about XCArchive support in SPM projects:
+Read more about XCFramework support in SPM projects:
 https://github.com/apple/swift-evolution/blob/main/proposals/0272-swiftpm-binary-dependencies.md
 
 ## System libraries
+
+The system library method should be used when you already have an existing SPM package that relies on a system library. In such cases, you can use the Swift toolchain for Android to build the package, providing a prebuilt native library as a replacement for the system library.
+
