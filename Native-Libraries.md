@@ -12,6 +12,9 @@ The binary target is the preferred method for using prebuilt libraries with the 
 
 The .binaryTarget method in the SPM manifest defines a new binary target, which references either a local XCFramework or a remote archive containing an XCFramework. The Swift toolchain for Android and the scd build tool both support Android platforms within XCFrameworks.
 
+### Creating XCFramework for Android
+
+### Adding XCFramework in SPM project
 
 
 ## System libraries
