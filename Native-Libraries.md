@@ -14,6 +14,21 @@ The .binaryTarget method in the SPM manifest defines a new binary target, which 
 
 ### Creating XCFramework for Android
 
+```
+<name>.xcframework
+ ├ Info.plist
+ ├ <platform-1>
+ │  ├ Headers
+ │  │  ├ module.modulemap
+ │  │  └ <header files for platform-1>
+ │  └ lib<name>.so
+ ├ <platform-2>
+ │  ├ Headers
+ │  │  ├ module.modulemap
+ │  │  └ <header files for platform-2>
+ │  └ lib<name>.so
+```
+
 ### Adding XCFramework in SPM project
 
 
