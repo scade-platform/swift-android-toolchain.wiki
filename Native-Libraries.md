@@ -14,6 +14,8 @@ The .binaryTarget method in the SPM manifest defines a new binary target, which 
 
 ### Creating XCFramework for Android
 
+A generic XCFramework has the following layout in filesystem:
+
 ```
 <name>.xcframework
  ├ Info.plist
@@ -27,6 +29,56 @@ The .binaryTarget method in the SPM manifest defines a new binary target, which 
  │  │  ├ module.modulemap
  │  │  └ <header files for platform-2>
  │  └ lib<name>.so
+```
+
+The `Info.plist` manifest describes supported platforms and paths to dynamic libraries and header files for each platform.
+Here is an example of the `Info.plist` manifest for the foo library for Android arm64 and x86_64 platforms:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AvailableLibraries</key>
+	<array>
+		<dict>
+			<key>BinaryPath</key>
+			<string>libfoo.so</string>
+			<key>HeadersPath</key>
+			<string>Headers</string>
+			<key>LibraryIdentifier</key>
+			<string>android-arm64-v8a</string>
+			<key>LibraryPath</key>
+			<string>libfoo.so</string>
+			<key>SupportedArchitectures</key>
+			<array>
+				<string>aarch64</string>
+			</array>
+			<key>SupportedPlatform</key>
+			<string>android</string>
+		</dict>
+		<dict>
+			<key>BinaryPath</key>
+			<string>libfoo.so</string>
+			<key>HeadersPath</key>
+			<string>Headers</string>
+			<key>LibraryIdentifier</key>
+			<string>android-x86_64</string>
+			<key>LibraryPath</key>
+			<string>libfoo.so</string>
+			<key>SupportedArchitectures</key>
+			<array>
+				<string>x86_64</string>
+			</array>
+			<key>SupportedPlatform</key>
+			<string>android</string>
+		</dict>
+	</array>
+	<key>CFBundlePackageType</key>
+	<string>XFWK</string>
+	<key>XCFrameworkFormatVersion</key>
+	<string>1.0</string>
+</dict>
+</plist>
 ```
 
 ### Adding XCFramework in SPM project
