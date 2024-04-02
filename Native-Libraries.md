@@ -142,3 +142,12 @@ After that, you can use the foo target in the list of dependencies for other tar
 
 
 ### Passing library paths to the scd build tool
+
+To make sure the scd build tool can correctly find all required include directories for a system library, and to embed all required dynamic libraries into the resulting package, you need to pass the following flags when executing the `scd` command. Here is an example of executing the `scd` command for the `libfoo` system library with header files located in the `libfoo/include` subdirectory and prebuilt shared libraries located in the `libfoo/build/android-arm64-v8a` and `libfoo/build/android-x86_64` subdirectories:
+```bash
+scd archive \
+        --type android \
+        -Xcc -Ilibfoo/include \
+        --platform android-arm64-v8a -Xlinker:android-arm64-v8a -Llibfoo/build/android-arm64-v8a --embed-library:android-arm64-v8a=libfoo/build/android-arm64-v8a/libfoo.so \
+        --platform x86_64 -Xlinker:android-x86_64 -Llibfoo/build/android-x86_64 --embed-library:android-x86_64=libfoo/build/android-x86_64/libfoo.so
+```
