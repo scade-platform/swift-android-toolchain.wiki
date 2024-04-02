@@ -129,3 +129,16 @@ module foo [extern_c] {
 ```
 
 This modulemap file instructs SPM to include the `foo-shims.h` header when compiling Swift sources and to link the foo library in all dependent products. The `foo-shims.h` header should be located within the source directory for the system library and should contain include directives for actual foo library headers (i.e., `#include <foo.h>`).
+
+To define a system library, add the following code in the targets section of the SPM project manifest:
+```swift
+    .systemLibrary(
+        name: "foo",
+        path: "Sources/foo"
+    )
+```
+
+After that, you can use the foo target in the list of dependencies for other targets in the SPM project.
+
+
+### Passing library paths to the scd build tool
