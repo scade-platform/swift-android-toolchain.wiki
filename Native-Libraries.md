@@ -156,3 +156,9 @@ scd archive \
 ```
 
 Example of using `.systemLibrary` fro Android: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/SystemLibraryExample
+
+## Sources
+1. `.binaryTarget` example: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/BinaryTargetExample
+2. `.systemLibrary` example: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/SystemLibraryExample
+3. SQLite.swift example: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/SQLiteSwiftExample
+4. GRDB.swift example: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/GRDBExample
