@@ -113,6 +113,9 @@ After that, you can use the `foo` target in the list of dependencies for any tar
 Read more about XCFramework support in SPM projects:
 https://github.com/apple/swift-evolution/blob/main/proposals/0272-swiftpm-binary-dependencies.md
 
+Example of using XCFramework in SPM projects:
+https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/BinaryTargetExample
+
 ## System libraries
 
 The system library method should be used when you already have an existing SPM package that relies on a system library. In such cases, you can use the Swift toolchain for Android to build the package, providing a prebuilt native library as a replacement for the system library.
@@ -151,3 +154,5 @@ scd archive \
         --platform android-arm64-v8a -Xlinker:android-arm64-v8a -Llibfoo/build/android-arm64-v8a --embed-library:android-arm64-v8a=libfoo/build/android-arm64-v8a/libfoo.so \
         --platform x86_64 -Xlinker:android-x86_64 -Llibfoo/build/android-x86_64 --embed-library:android-x86_64=libfoo/build/android-x86_64/libfoo.so
 ```
+
+Example of using `.systemLibrary` fro Android: https://github.com/scade-platform/swift-android-toolchain-examples/tree/main/SystemLibraryExample
