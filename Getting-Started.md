@@ -13,3 +13,12 @@ mkdir AndroidHelloWorld
 cd AndroidHelloWorld
 swift package init
 ```
+
+## Building SPM project for Android
+
+To build newly created SPM project for Android platform, execute the `scd build` command:
+```
+scd build --platform android-arm64-v8a
+```
+
+This command will build the project for the ARM64 architecture for Android.
