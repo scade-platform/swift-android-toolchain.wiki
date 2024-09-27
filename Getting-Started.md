@@ -4,3 +4,12 @@ The easiest way to install the Swift Toolchain for Android is by installing `scd
 ```
 brew install scade-platform/toolchain/scd
 ```
+
+## Creating Swift SPM project
+
+You can create a new SPM project with the `swift package` command:
+```
+mkdir AndroidHelloWorld
+cd AndroidHelloWorld
+swift package init
+```
