@@ -25,7 +25,7 @@ This command will build the project for the ARM64 architecture for Android.
 
 ## Archiving SPM project for multiple Android architectures
 
-The scd build tool can build an SPM project for multiple Android platforms and archive it into a single directory suitable for embedding into Android projects. To create an archive, run the scd archive command with the set of Android platforms you want to build:
+The scd build tool can build an SPM project for multiple Android architectures and archive it into a single directory suitable for embedding into Android projects. To create an archive, run the scd archive command with the set of Android platforms you want to build:
 
 scd archive --platform android-arm64-v8a \
             --platform android-x86_64 \
