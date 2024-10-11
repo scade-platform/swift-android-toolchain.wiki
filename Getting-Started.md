@@ -11,17 +11,24 @@ You can create a new SPM project with the `swift package` command:
 ```
 mkdir AndroidHelloWorld
 cd AndroidHelloWorld
-swift package init
+swift package init --type executable
 ```
 
-## Building SPM project for Android
+## Running Swift SPM project on Android
 
-To build newly created SPM project for Android platform, execute the `scd build` command:
+To build the project and run it on a connected Android device or emulator, execute the `scd run` command passing
+correct Android platform and connected device or AVD name. If device name is not specified then the `scd run` command
+will try detect connected device automatically.
 ```
-scd build --platform android-arm64-v8a
-```
+scd run --platform android-arm64-v8a
+Building for debugging...
+[1/1] Write swift-version--1B4E18939B7FC918.txt
+Build complete! (0.14s)
+Installing archive /Users/user/AndroidHelloWorld/run/android-arm64-v8a-Debug/lib to device...
 
-This command will build the project for the ARM64 architecture for Android.
+Starting executable...
+Swift Hello World!
+```
 
 ## Archiving SPM project
 
