@@ -14,9 +14,16 @@ cd AndroidHelloWorld
 swift package init --type executable
 ```
 
+## Building Swift SPM project for Android
+
+To build the project for Android platform, execute the `scd build` command and pass desired Android platform to build for:
+```
+scd build --platform android-arm64-v8a
+```
+
 ## Running Swift SPM project on Android
 
-To build the project and run it on a connected Android device or emulator, execute the `scd run` command passing
+To run the project on a connected Android device or emulator, execute the `scd run` command and pass
 correct Android platform and connected device or AVD name. If device name is not specified then the `scd run` command
 will try detect connected device automatically.
 ```
@@ -29,16 +36,3 @@ Installing archive /Users/user/AndroidHelloWorld/run/android-arm64-v8a-Debug/lib
 Starting executable...
 Swift Hello World!
 ```
-
-## Archiving SPM project
-
-The `scd` build tool can build an SPM project for multiple Android architectures and archive it into a single directory suitable for embedding into Android projects. To create an archive, run the `scd archive` command with the set of Android platforms you want to build:
-
-```
-scd archive --platform android-arm64-v8a \
-            --platform android-x86_64 \
-            --platform android-armeabi-v7a \
-            --platform android-x86
-```
-
-The resulting archive directory will be placed into the `lib` subdirectory of the current working directory. You can change the output directory using the -o argument.
